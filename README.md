@@ -243,22 +243,9 @@ this evaluation (a scorer edge case on empty-result comparison, and a
 dashboard silently always loading the wrong provider's results) that
 would have led to wrong conclusions if I'd trusted the first number I saw.
 
-**Limitations:** self-correction retries on execution errors and
-suspicious empty results, but has no general signal for "ran
-successfully but is probably wrong" beyond the fan-out heuristic added
-after this audit.
-
 **What I'd do next:** extend plausibility checks to more error classes,
 benchmark the OpenAI provider, and run a larger Spider subset.
 
-## Limitations
-- Execution success does not guarantee semantic correctness.
-- Spider subset is 40 of ~1000 dev questions — a small, seeded sample.
-- OpenAI provider is implemented but not benchmarked (API cost).
-- Fan-out plausibility check is a heuristic for one known error class,
-  not a general semantic verifier.
-- LLM output is not perfectly deterministic; results can vary slightly
-  run to run.
 
 ## Future Improvements
 - Benchmark the OpenAI provider
